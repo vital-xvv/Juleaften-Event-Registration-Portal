@@ -3,6 +3,7 @@
     import CountBar from "./interactive/CountBar.vue"
     import WaitlistCard from "./cards/WaitlistCard.vue"
     import RegistrationHeaderCounter from "@/components/RegistrationHeaderCounter.vue"
+    import InfoNote from "@/components/InfoNote.vue"
     import {registerUser as submitRegistration, getVisitInfo, signInWithGoogle, getEventStatistics, getAuthentication} from "@/js/api.js"
     import {toast} from "@/js/toast.js"
     import {onMounted, ref} from 'vue'
@@ -174,6 +175,7 @@
                 </div>
                 
                 <button class="register-button" type="submit">{{ eventStatistics.isFull ? $t('registrationForm.joinWaitlist') : $t('registrationForm.register')}}</button>
+                <InfoNote :text="$t('registrationForm.registrationNote')"/>
                 <span class="signature f05 help" v-if="supportEmail">{{ $t('registrationForm.helpPrefix') }} <a class="mail-help" :href="supportEmailHref">{{ supportEmail }}</a></span>
             </form>
             

@@ -1,7 +1,5 @@
 <script setup>
     import RegistrationForm from '@/components/RegistrationForm.vue'
-    import BenefitCard from '@/components/cards/BenefitCard.vue'
-    import CardContainer from "../cards/CardContainer.vue"
     import ToastContainer from '../notification/ToastContainer.vue'
 </script>
 

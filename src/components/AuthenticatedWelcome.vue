@@ -1,6 +1,7 @@
 <script setup>
     import { computed } from 'vue'
     import { useI18n } from 'vue-i18n'
+    import InfoNote from '@/components/InfoNote.vue'
 
     const { locale, t } = useI18n()
 
@@ -165,9 +166,7 @@
             </div>
         </section>
 
-        <p class="welcome-note">
-            {{ $t('my-registration.favour') }}
-        </p>
+        <InfoNote :text="$t('my-registration.favour')"/>
     </section>
 </template>
 
@@ -218,8 +217,7 @@
         line-height: 1.15;
     }
 
-    .welcome-intro,
-    .welcome-note {
+    .welcome-intro {
         color: #34513a;
         font-family: 'Montserrat', sans-serif;
         line-height: 1.6;
@@ -358,17 +356,6 @@
         color: #6b625a;
         font-family: 'Montserrat', sans-serif;
         font-size: 0.75rem;
-    }
-
-    .welcome-note {
-        margin-top: 0.1rem;
-        padding: 0.85rem 1rem;
-        border-left: 3px solid #e5b454;
-        border-radius: 0.25rem 0.65rem 0.65rem 0.25rem;
-        background-color: #fff4d8;
-        color: #5d4a20;
-        font-size: 0.9rem;
-        font-weight: 500;
     }
 
     @media (max-width: 450px) {

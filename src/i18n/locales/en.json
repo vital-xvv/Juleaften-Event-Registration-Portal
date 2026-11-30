@@ -6,6 +6,8 @@
         "manualDivider": "or fill details manually",
         "joinWaitlist": "Join the waitlist",
         "register": "Register for the gathering",
+        "registrationNote": "If you register without Google, please check your email after registration or check your spam folder to complete the registration process.",
+        "registrationDeadline": "Registration closes on December 9",
         "waitlist": {
             "title": "All places are currently reserved",
             "description": "You can still register for the waitlist. If a place becomes available due to a cancellation, we’ll contact you."
