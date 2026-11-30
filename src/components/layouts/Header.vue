@@ -2,6 +2,7 @@
     import { currentPage, isVisitPresent } from '@/js/state.js';
     import Avatar from '../custom/Avatar.vue';
     import LanguageSwitcher from '../LanguageSwitcher.vue';
+    import AnnouncementTicker from './AnnouncementTicker.vue';
 
     function selectPage(page) {
         currentPage.value = page;
@@ -9,46 +10,50 @@
 </script>
 
 <template>
-    <header id="main-header">
-        <div class="header-logo">
-            <div><i id="fire-icon" class="fa-sharp fa-solid fa-fire"/></div>
-            <div id="logo-text">
-                <h3>{{ $t('event.info.shortName') }}</h3>
-                <div class="signature-i">{{ $t('event.info.shortDesc') }}</div>
+    <div class="header-container">
+        <header id="main-header">
+            <div class="header-logo">
+                <div><i id="fire-icon" class="fa-sharp fa-solid fa-fire"/></div>
+                <div id="logo-text">
+                    <h3>{{ $t('event.info.shortName') }}</h3>
+                    <div class="signature-i">{{ $t('event.info.shortDesc') }}</div>
+                </div>
             </div>
-        </div>
-            
-        <nav class="tab-container" aria-label="Pages">
-            <button
-                id="overview-tab"
-                type="button"
-                class="page-select"
-                :class="{ active: currentPage === 'overview' }"
-                :aria-current="currentPage === 'overview' ? 'page' : null"
-                aria-controls="overview-panel"
-                @click="selectPage('overview')"
-            >
-                {{ $t('tabs.overview') }}
-            </button>
-            <button
-                v-if="isVisitPresent"
-                id="registration-tab"
-                type="button"
-                class="page-select"
-                :class="{ active: currentPage === 'registration' }"
-                :aria-current="currentPage === 'registration' ? 'page' : null"
-                aria-controls="registration-panel"
-                @click="selectPage('registration')"
-            >
-                {{ $t('tabs.registration') }}
-            </button>
-        </nav>
 
-        <div class="header-actions">
-            <Avatar class="header-avatar"/>
-            <LanguageSwitcher class="language-switcher"/>
-        </div>
-    </header>
+            <nav class="tab-container" aria-label="Pages">
+                <button
+                    id="overview-tab"
+                    type="button"
+                    class="page-select"
+                    :class="{ active: currentPage === 'overview' }"
+                    :aria-current="currentPage === 'overview' ? 'page' : null"
+                    aria-controls="overview-panel"
+                    @click="selectPage('overview')"
+                >
+                    {{ $t('tabs.overview') }}
+                </button>
+                <button
+                    v-if="isVisitPresent"
+                    id="registration-tab"
+                    type="button"
+                    class="page-select"
+                    :class="{ active: currentPage === 'registration' }"
+                    :aria-current="currentPage === 'registration' ? 'page' : null"
+                    aria-controls="registration-panel"
+                    @click="selectPage('registration')"
+                >
+                    {{ $t('tabs.registration') }}
+                </button>
+            </nav>
+
+            <div class="header-actions">
+                <Avatar class="header-avatar"/>
+                <LanguageSwitcher class="language-switcher"/>
+            </div>
+        </header>
+
+        <AnnouncementTicker :message="$t('registrationForm.registrationDeadline')"/>
+    </div>
 </template>
 
 
@@ -59,10 +64,14 @@
     gap: 0.5rem;
 }
 
-#main-header {
+.header-container {
     position: sticky;
     top: 0;
     z-index: 1000;
+}
+
+#main-header {
+    position: relative;
     background-color: var(--neutral-color);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     display: grid;
