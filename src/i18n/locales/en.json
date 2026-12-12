@@ -64,6 +64,7 @@
         "REGISTRATION_FAILED": "Could not submit your registration.",
         "REGISTRATION_ILLEGAL_PARTY_COUNT": "The number of people in your party is invalid. Please check the guest count and try again.",
         "REGISTRATION_ALREADY_EXISTS": "You already have a registration for this event.",
+        "REGISTRATION_EXPIRED": "Registration date has expired. Please contact the event organizers for assistance.",
         "EVENT_INFORMATION_FAILED": "Couldn't fetch the event's data.",
         "LOGOUT_FAILED": "Couldn't log out. Please try again.",
         "EMAIL_VERIFICATION_FAILED": "Email verification failed. Please try again.",
